@@ -1,0 +1,11 @@
+EZ University Course Information System – Admin Customization Report
+
+This week’s work involved managing and testing data through the Django Admin interface for the EZ University Course Information System. While Django Admin provides a functional default interface, it can be customized to significantly improve efficiency, especially when working with multiple related models such as Instructor, Course, Section, Student, Semester, and Registration.
+
+One useful customization is the use of the “list_display” option in admin.py. By specifying key fields such as last_name, first_name, and disambiguator for the Instructor model, or course_number and course_name for the Course model, the admin list view becomes more informative. This reduces the need to click into individual records and allows for faster scanning and validation of data during testing.
+
+Another valuable customization is the addition of “search_fields” and “list_filter”. For example, enabling search_fields on last_name for Instructor or course_number for Course allows quick lookup of records when the dataset grows larger. Similarly, list_filter can be applied to models like Section or Semester to filter by related fields such as course or year. These features help streamline navigation and reduce time spent locating specific entries.
+
+These customizations improve both speed and usability when entering and verifying data. Instead of navigating through multiple pages, users can quickly search, filter, and review records directly from the admin interface. This is particularly helpful during development and testing, where frequent data updates are required.
+
+Overall, customizing Django Admin with list_display, search_fields, and list_filter enhances productivity and makes the system more scalable as the dataset grows. These changes align well with the needs of this project by supporting faster data entry, clearer data visibility, and more efficient testing workflows.

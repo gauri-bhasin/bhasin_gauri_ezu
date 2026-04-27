@@ -1,0 +1,36 @@
+{% extends 'course_info/base.html' %}
+
+{% block title %}
+    Registration - {{ registration }}
+{% endblock %}
+
+{% block content %}
+    <h2>{{ registration }}</h2>
+    <ul class="ezu-button-list">
+        {% if perms.course_info.change_registration %}
+        <li>
+          <a href="{{ registration.get_update_url }}"
+             class="button button-primary">
+            Edit Registration</a></li>
+        {% endif %}
+        {% if perms.course_info.delete_registration %}
+        <li>
+          <a href="{{ registration.get_delete_url }}"
+             class="button button-primary">
+            Delete Registration</a></li>
+        {% endif %}
+    </ul>
+
+    <section>
+        <table>
+            <tr>
+                <th>Student:</th>
+                <td><a href="{{ student.get_absolute_url }}">{{ student }}</a></td>
+            </tr>
+            <tr>
+                <th>Section:</th>
+                <td><a href="{{ section.get_absolute_url }}">{{ section }}</a></td>
+            </tr>
+        </table>
+    </section>
+{% endblock %}

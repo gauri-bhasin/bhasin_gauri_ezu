@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}
+Error Deleting Student
+{% endblock %}
+
+{% block content %}
+<div>
+    <h2>Error Deleting Student</h2>
+    <p>
+        You may not delete student {{ student }}.
+        This student is currently linked to the following registrations:
+    </p>
+
+    <ul>
+        {% for registration in registrations %}
+            <li><a href="{{ registration.get_absolute_url }}" class="button button-primary">{{ registration }}</a></li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        Return to <a href="{% url 'course_info_student_list_url_pattern' %}">Student List</a>.
+    </p>
+</div>
+{% endblock %}

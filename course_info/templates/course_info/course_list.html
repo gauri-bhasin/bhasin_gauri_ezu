@@ -1,0 +1,27 @@
+{% extends 'course_info/base.html' %}
+
+{% block title %}
+    Course List
+{% endblock %}
+
+{% block content %}
+    <h2>Course List</h2>
+
+    {% if perms.course_info.add_course %}
+    <div>
+        <a href="{% url 'course_info_course_create_url_pattern' %}"
+           class="button button-primary">
+            Create New Course</a>
+    </div>
+    {% endif %}
+
+    <ul>
+        {% for course in course_list %}
+            <li>
+                <a href="{{ course.get_absolute_url }}">{{ course }}</a>
+            </li>
+        {% empty %}
+            <li><em>There are currently no courses available.</em></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

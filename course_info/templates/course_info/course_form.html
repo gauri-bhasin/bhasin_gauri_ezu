@@ -1,0 +1,15 @@
+{% extends 'course_info/base.html' %}
+
+{% block title %}
+    Create Course
+{% endblock %}
+
+{% block content %}
+    <form
+        action="{% url 'course_info_course_create_url_pattern'%}"
+        method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="button button-primary">Create Course</button>
+    </form>
+{% endblock %}

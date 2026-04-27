@@ -1,0 +1,17 @@
+Django Admin Customization Report
+
+During this project, Django Admin could be customized to significantly improve efficiency when managing course-related data such as instructors, students, and registrations. Instead of manually navigating through multiple pages, admin customization allows faster searching, filtering, and data entry.
+
+One useful customization is list_display. For example, in the Instructor model, displaying first_name, last_name, and disambiguator directly in the admin list view would make it easier to quickly scan and identify instructors without opening each record. This reduces the time required to verify data and improves usability.
+
+Another helpful customization is search_fields. Adding search functionality for fields like first_name and last_name allows quick lookup of specific instructors or students. This is especially useful when working with larger datasets, where scrolling through long lists becomes inefficient.
+
+To implement these, the following code would be added in admin.py:
+
+class InstructorAdmin(admin.ModelAdmin):
+    list_display = ('first_name', 'last_name', 'disambiguator')
+    search_fields = ('first_name', 'last_name')
+
+admin.site.register(Instructor, InstructorAdmin)
+
+These changes improve data management speed, reduce manual effort, and make testing and debugging the application more efficient.
