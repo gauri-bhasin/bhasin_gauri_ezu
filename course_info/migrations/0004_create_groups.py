@@ -23,7 +23,7 @@ def remove_group_data(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('course_info', '0003_load_student_test_data'),
+        ('course_info', '0001_initial'),
     ]
 
     operations = [
